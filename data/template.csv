@@ -1,0 +1,4 @@
+datetime,indoor_temp,indoor_rh,wall_temp,outdoor_temp,outdoor_rh
+2026-12-03 08:00,20,60,12,,
+2026-12-03 20:00,20,62,12.5,,
+2026-12-04 08:00,19,59,11.5,,

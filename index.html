@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A private screening tool for UK renters. Compare room moisture, cold walls and outdoor weather, then make an evidence sheet.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://api.postcodes.io https://api.open-meteo.com https://archive-api.open-meteo.com; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#224d3f">
+  <title>Damp Proof · Is it the air, or the wall?</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header shell">
+    <a class="brand" href="./" aria-label="Damp Proof home"><span class="brand-mark" aria-hidden="true">dp<span>.</span></span><span>Damp Proof<small>A clearer picture of a damp home.</small></span></a>
+    <nav aria-label="Main navigation"><a href="#readings">Check a wall</a><a href="./method.html">The method <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main id="main">
+    <section class="hero shell" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">A practical tool for UK renters</p>
+        <h1 id="page-title">Told it’s just<br><span>condensation?</span></h1>
+        <p class="lead">Find out what points to damp air,<br class="desktop-break"> a cold wall, or a bit of both.</p>
+        <p class="intro">Use a hygrometer and, if you have one, an infrared thermometer. Turn a few readings into a better conversation about your home.</p>
+        <a class="button primary" href="#readings">Check my wall <span aria-hidden="true">↓</span></a>
+        <p class="privacy-line">No account. Room readings stay on your device.</p>
+      </div>
+      <aside class="field-note" aria-label="How the check works">
+        <div class="note-heading"><span>FIELD NOTES</span><span>01 / DAMP</span></div>
+        <svg class="wall-diagram" viewBox="0 0 360 200" role="img" aria-labelledby="diagram-title diagram-desc">
+          <title id="diagram-title">The air and the wall tell different stories</title>
+          <desc id="diagram-desc">Room air meets a colder wall. Compare the moisture in the air with the temperature at the wall surface.</desc>
+          <path class="diagram-wall" d="M257 26h46v146h-46z"/>
+          <path class="diagram-hatch" d="m259 44 18-18m-18 44 44-44m-44 70 44-44m-44 70 44-44m-44 70 44-44m-44 70 44-44m-18 44 18-18"/>
+          <path class="diagram-air" d="M45 71h156m-13-8 13 8-13 8M45 111h156m-13-8 13 8-13 8"/>
+          <circle cx="80" cy="52" r="3"/><circle cx="130" cy="91" r="3"/><circle cx="53" cy="144" r="3"/><circle cx="178" cy="140" r="3"/>
+          <text x="45" y="186">ROOM AIR</text><text x="245" y="186">WALL</text>
+        </svg>
+        <h2>Same room.<br>Two different questions.</h2>
+        <p>Is there extra moisture in the air?<br>Is the wall cold enough to hold it?</p>
+        <div class="note-bottom">Measure. Compare. Ask for action.</div>
+      </aside>
+    </section>
+    <section class="examples-strip" aria-label="Try an example">
+      <div class="shell examples-inner">
+        <div><strong>See it work in one click.</strong><span>Invented room readings. Real outdoor weather.</span></div>
+        <div class="example-actions"><button type="button" class="button outline" data-example="cold">Cold wall <span aria-hidden="true">↗</span></button><button type="button" class="button outline" data-example="steamy">Steamy room <span aria-hidden="true">↗</span></button></div>
+      </div>
+    </section>
+    <aside class="context-line shell" aria-label="Damp in England"><p><a href="https://www.gov.uk/government/collections/english-housing-survey-2024-to-2025-headline-findings-on-housing-quality-and-energy-efficiency">1.4 million homes in England (5%) had damp in 2024</a>, according to the English Housing Survey.</p><blockquote>“We are absolutely clear that it is totally unreasonable to blame damp and mould in the home on 'lifestyle choices'.” <cite><a href="https://www.gov.uk/government/publications/damp-and-mould-understanding-and-addressing-the-health-risks-for-rented-housing-providers/understanding-and-addressing-the-health-risks-of-damp-and-mould-in-the-home--2">GOV.UK</a></cite></blockquote></aside>
+    <div class="shell workspace">
+      <div id="global-status" class="status" role="status" aria-live="polite"></div>
+      <noscript><p class="notice">This tool needs JavaScript to calculate results. Nothing is sent to a server for calculation. You can still read <a href="./method.html">the method and limits</a>.</p></noscript>
+      <section id="readings" class="step" aria-labelledby="readings-title">
+        <div class="section-heading"><span class="step-number" aria-hidden="true">01</span><div><p class="eyebrow">Start with what you know</p><h2 id="readings-title">Your room readings</h2></div><span class="small-label">One room. One wall.</span></div>
+        <p class="section-intro">Take at least three readings at different times. Measure the same patch of wall and the room air at the same time. Avoid placing the hygrometer beside a radiator or open window.</p>
+        <div id="demo-notice" class="notice demo-notice" hidden><p id="demo-text"></p><button id="start-own" type="button" class="text-button">Start my own readings</button></div>
+        <details class="entry-panel" open>
+          <summary>Add a reading <span class="summary-hint">or edit one below</span></summary>
+          <form id="reading-form" novalidate>
+            <div class="input-grid">
+              <div class="field time-field"><label for="datetime">Date and time <span>UK local time</span></label><input id="datetime" name="datetime" type="text" placeholder="2026-12-03 08:00" autocomplete="off" required aria-describedby="time-help"><small id="time-help">YYYY-MM-DD HH:mm. GMT/BST handled automatically.</small></div>
+              <div class="field"><label for="indoor-temp">Room temperature <span>°C</span></label><input id="indoor-temp" name="indoorTemp" type="text" inputmode="decimal" placeholder="20" required></div>
+              <div class="field"><label for="indoor-rh">Room humidity <span>% RH</span></label><input id="indoor-rh" name="indoorRH" type="text" inputmode="decimal" placeholder="60" required></div>
+              <div class="field"><label for="wall-temp">Wall temperature <span>°C, optional</span></label><input id="wall-temp" name="wallTemp" type="text" inputmode="decimal" placeholder="12"></div>
+            </div>
+            <details class="outdoor-entry"><summary>I have my own outdoor readings</summary><p class="small">Use outdoor temperature and RH taken at the same time. Leave both blank to look up weather below.</p><div class="input-grid two"><div class="field"><label for="outdoor-temp">Outdoor temperature <span>°C, optional</span></label><input id="outdoor-temp" name="outdoorTemp" type="text" inputmode="decimal"></div><div class="field"><label for="outdoor-rh">Outdoor humidity <span>% RH, optional</span></label><input id="outdoor-rh" name="outdoorRH" type="text" inputmode="decimal"></div></div></details>
+            <div id="reading-errors" class="error-list" role="alert"></div>
+            <div class="form-actions"><button id="save-reading" class="button primary" type="submit">Add reading <span aria-hidden="true">+</span></button><button id="cancel-edit" class="button quiet" type="button" hidden>Cancel edit</button><span class="small">No wall temperature? We can check the air, but cannot judge the wall.</span></div>
+          </form>
+        </details>
+        <details class="import-panel"><summary>Paste or upload a CSV <span class="summary-hint">For readings you already have</span></summary><p class="small">Comma, semicolon or tab separated. Blank wall temperatures are fine. Imports replace the table only when every row is valid.</p><a class="text-link" href="./data/template.csv" download>Download the CSV template</a><form id="csv-form" novalidate><label class="standalone-label" for="csv-text">Paste readings</label><textarea id="csv-text" rows="5" spellcheck="false" placeholder="datetime,indoor_temp,indoor_rh,wall_temp&#10;2026-12-03 08:00,20,60,12"></textarea><div class="import-actions"><button id="import-csv" class="button outline" type="submit">Import pasted CSV</button><label class="file-label" for="csv-file">Or choose a file <input id="csv-file" type="file" accept=".csv,.txt,text/csv,text/plain"></label></div><div id="csv-errors" class="error-list" role="alert"></div></form></details>
+        <div class="table-heading"><h3>Reading log <span id="reading-count" class="count">0</span></h3><button id="export-csv" class="text-button" type="button" disabled>Download readings</button></div>
+        <p id="empty-readings" class="empty-state">Your readings will appear here. Add one above, or try an example.</p>
+        <div id="reading-table-wrap" class="table-scroll" role="region" aria-label="Reading log" tabindex="0" hidden><table class="readings-table"><caption class="sr-only">Room readings and matched outdoor data. Temperatures in degrees Celsius.</caption><thead><tr><th scope="col">Time, UK</th><th scope="col">Room °C</th><th scope="col">Room RH</th><th scope="col">Wall °C</th><th scope="col">Outside °C / RH</th><th scope="col">Source</th><th scope="col">Edit</th></tr></thead><tbody id="reading-rows"></tbody></table></div>
+        <p class="small">Download to keep your readings. This tab does not save them after a reload or a new page visit.</p>
+        <div class="weather-panel">
+          <div><h3>Add the outdoor picture</h3><p class="small">An outward postcode finds weather for the same hours. Only this area code goes to Postcodes.io; coordinates and dates go to Open-Meteo. Your room readings stay here.</p></div>
+          <form id="weather-form" novalidate><div class="field"><label for="outcode">Outward postcode only</label><input id="outcode" name="outcode" type="text" placeholder="SO22" maxlength="8" autocomplete="off" spellcheck="false" aria-describedby="outcode-help"><small id="outcode-help">For example SO22, not SO22 4AB.</small></div><button id="get-weather" class="button outline" type="submit">Find outdoor weather</button></form>
+          <p id="weather-status" class="small" role="status">No outdoor weather loaded. You can enter your own outdoor values with each reading.</p>
+        </div>
+        <div class="analyse-actions"><button id="analyse" class="button primary large" type="button">What do my readings point to? <span aria-hidden="true">→</span></button><span class="small">A screening aid, not a building survey.</span></div>
+      </section>
+      <section id="results" class="step" aria-labelledby="result-heading" hidden>
+        <div class="section-heading"><span class="step-number" aria-hidden="true">02</span><div><p class="eyebrow">What the readings point to</p><h2 id="result-heading" tabindex="-1">Your result</h2></div></div>
+        <div class="finding-band"><p id="finding-label" class="eyebrow"></p><h3 id="finding-title"></h3><p id="finding-description"></p><p class="small">This is a pattern in the readings, not a finding of legal responsibility.</p></div>
+        <div id="metrics" class="metrics" aria-label="Key measurements"></div>
+        <p id="sampling-note" class="small sampling-note"></p>
+        <div class="experiment">
+          <div class="experiment-heading"><p class="eyebrow">Try a different outcome</p><h3>What if you made less moisture?</h3></div>
+          <div class="comparison-headlines"><div><h4>Moisture you would have to cut</h4><p id="cut-number"></p><p id="cut-note" class="small"></p></div><div><h4>Warming the wall to 0.75</h4><p id="warm-number"></p><p id="warm-note" class="small"></p></div></div>
+          <p id="comparison-story"></p>
+          <div class="experiment-layout"><div class="controls"><div class="slider-heading"><label for="moisture-slider">Indoor moisture excess remaining</label><output id="moisture-value" for="moisture-slider">100%</output></div><input id="moisture-slider" type="range" min="0" max="100" value="100" step="1" aria-describedby="slider-help"><div class="range-labels"><span>0% · no added moisture</span><span>100% · as measured</span></div><p id="slider-help" class="small">This is a change in moisture excess, not a percentage of windows to open.</p><label class="checkbox-label" for="warmer-wall"><input id="warmer-wall" type="checkbox"><span>Try a warmer wall<small>Raise the temperature factor to at least 0.75.</small></span></label><button id="reset-scenario" class="text-button" type="button">Reset comparison</button><p id="scenario-caveat" class="small"></p></div><div class="scenario-outcome" aria-live="polite" aria-atomic="true"><p class="eyebrow">With this change</p><p id="scenario-number"></p><p id="scenario-summary"></p></div></div>
+          <div class="chart-heading"><h4>Humidity at the wall surface</h4><div class="chart-legend"><span><i class="legend-line measured"></i>As measured</span><span><i class="legend-line scenario"></i>Your scenario</span></div></div>
+          <div id="chart" class="chart"></div><p id="chart-description" class="small"></p>
+          <div class="scenario-notes"><p id="typical-result"></p><p id="zero-result"></p></div>
+          <details class="chart-data"><summary>Read the chart as a table</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Chart data"><table><caption class="sr-only">Surface relative humidity and scenario values for every reading</caption><thead><tr><th scope="col">Time, UK</th><th scope="col">Measured RH</th><th scope="col">Scenario RH</th><th scope="col">Dew point °C</th><th scope="col">Excess hPa</th><th scope="col">Extra g/m³</th><th scope="col">Factor</th><th scope="col">Moisture comparison</th></tr></thead><tbody id="chart-data-rows"></tbody></table></div></details>
+          <p class="small model-note">An illustration, not a prediction of ventilation or building work. Room moisture is assumed to reach the wall. Values over 100% indicate predicted condensation; they are not a stable measured humidity. <a href="./method.html#counterfactual">Read the assumptions.</a></p>
+        </div>
+        <details class="result-details"><summary>Supporting readings and limits</summary><div class="evidence-columns"><div><h3>What supports it</h3><ul id="supports"></ul></div><div><h3>What argues against it</h3><ul id="against"></ul></div></div>
+        <details class="uncertainties"><summary>What we cannot tell from this</summary><ul id="unknowns"></ul></details>
+</details>
+        <a href="#evidence" class="button primary">Make an evidence sheet <span aria-hidden="true">↓</span></a>
+      </section>
+      <section id="evidence" class="step" aria-labelledby="evidence-title" hidden>
+        <div class="section-heading"><span class="step-number" aria-hidden="true">03</span><div><p class="eyebrow">Put the facts on paper</p><h2 id="evidence-title">A starting point for a conversation</h2></div></div>
+        <p class="section-intro">Edit the letter and notes below, then print or copy the sheet. It records the measured result, separately from your slider experiment. Nothing is sent to your landlord.</p>
+        <div class="sheet-actions"><button id="print-sheet" class="button primary" type="button">Print evidence sheet</button><button id="copy-sheet" class="button outline" type="button">Copy evidence sheet</button><button id="download-sheet" class="text-button" type="button">Save as text</button></div><p id="copy-status" role="status" class="small"></p><textarea id="copy-fallback" class="copy-fallback" aria-label="Evidence text to copy" readonly hidden></textarea>
+        <article id="print-sheet-content" class="evidence-sheet">
+          <header class="sheet-header"><div><p class="eyebrow">Damp Proof / Evidence sheet</p><h3>Room &amp; wall observations</h3></div><p id="sheet-date"></p></header>
+          <p id="sheet-context" class="sheet-context"></p><p id="sheet-finding"></p><p id="sheet-measurements" class="small"></p><p id="sheet-sampling" class="small"></p>
+          <label for="letter" class="standalone-label">Your letter <span class="small">Editable, up to 1,200 characters</span></label><textarea id="letter" rows="6" maxlength="1200"></textarea><p id="letter-print" class="print-only"></p>
+          <label for="room-notes" class="standalone-label">Room and wall notes <span class="small">Optional, up to 200 characters</span></label><textarea id="room-notes" rows="2" maxlength="200" placeholder="For example: bedroom, outside-facing wall, dark patches near the window."></textarea><p id="notes-print" class="print-only"></p>
+          <div class="table-scroll"><table class="sheet-table"><caption>Recorded values · dates and times in UTC · temperatures in °C</caption><thead><tr><th scope="col">Date / time</th><th scope="col">Room</th><th scope="col">RH %</th><th scope="col">Wall</th><th scope="col">Out.</th><th scope="col">RH %</th><th scope="col">Wall RH %</th><th scope="col">Source</th></tr></thead><tbody id="sheet-rows"></tbody></table></div>
+          <p id="sheet-table-note" class="small"></p><p id="sheet-scenario" class="small"></p>
+          <footer class="sheet-footer"><p><strong>Method.</strong> Magnus vapour pressure and dew point; surface RH = indoor vapour pressure ÷ saturation pressure at the wall. 80% is a monthly mean criterion (ISO 13788 §5.3), not an hourly mould diagnosis. fRsi = (wall − outdoor) ÷ (room − outdoor), only for a gap ≥5°C. 0.75 is a dwelling design criterion, not a guarantee at any humidity. Older class 3/4 upper bounds are 810/1080 Pa at ≤0°C outdoors, falling linearly to zero at 20°C; comparison omitted from 18°C. “Typical home” is our interpretation; the 2012 edition may use class 2 for dwellings.</p><p><strong>Limits.</strong> Spot readings, sensor accuracy and modelled outdoor weather limit this check. It cannot establish duration, rule out leaks, diagnose illness or assign legal blame. A screening aid, not a survey. Report visible damp even if this sheet shows no flagged readings.</p><p id="sheet-weather-credit"></p><p><strong>Health.</strong> Mould can affect health. Contact a GP about symptoms, or NHS 111 if you need medical advice now. Guidance: gov.uk/government/publications/damp-and-mould-understanding-and-addressing-the-health-risks-for-rented-housing-providers</p></footer>
+        </article>
+      </section>
+      <aside class="safety-note" aria-labelledby="safety-title"><span class="safety-symbol" aria-hidden="true">i</span><div><h2 id="safety-title">You do not need a calculation to report mould.</h2><p>This is a screening aid, not a survey. Mould can affect health. Contact a GP about symptoms, or <a href="https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-use-111/">NHS 111</a> if you need medical advice now. For severe breathing difficulty, call 999.</p><p><a href="https://www.gov.uk/government/publications/damp-and-mould-understanding-and-addressing-the-health-risks-for-rented-housing-providers">Read the official UK damp and mould guidance <span aria-hidden="true">↗</span></a></p></div></aside>
+    </div>
+  </main>
+  <footer class="site-footer shell"><div><strong>Damp Proof</strong><p>A little evidence. A better question.</p></div><div><a href="./method.html">Method, sources &amp; privacy</a><p>Weather data by <a href="https://open-meteo.com/">Open-Meteo</a> · CC BY 4.0</p><p>Made with help from AI coding tools. © 2026 shahaman098</p></div></footer>
+</body>
+</html>

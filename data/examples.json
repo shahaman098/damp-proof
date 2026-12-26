@@ -1,0 +1,111 @@
+{
+  "cold": {
+    "label": "Cold wall",
+    "notice": "Invented room and wall readings. Matched outdoor values are real Open-Meteo model data for SO22, 3–5 December 2026.",
+    "readings": [
+      {
+        "datetime": "2026-12-03T08:00:00Z",
+        "indoorTemp": 20,
+        "indoorRH": 60,
+        "wallTemp": 14,
+        "outdoorTemp": null,
+        "outdoorRH": null
+      },
+      {
+        "datetime": "2026-12-03T20:00:00Z",
+        "indoorTemp": 20,
+        "indoorRH": 60,
+        "wallTemp": 14.7,
+        "outdoorTemp": null,
+        "outdoorRH": null
+      },
+      {
+        "datetime": "2026-12-04T08:00:00Z",
+        "indoorTemp": 20,
+        "indoorRH": 60,
+        "wallTemp": 13.9,
+        "outdoorTemp": null,
+        "outdoorRH": null
+      },
+      {
+        "datetime": "2026-12-04T20:00:00Z",
+        "indoorTemp": 20,
+        "indoorRH": 60,
+        "wallTemp": 14.3,
+        "outdoorTemp": null,
+        "outdoorRH": null
+      },
+      {
+        "datetime": "2026-12-05T08:00:00Z",
+        "indoorTemp": 20,
+        "indoorRH": 60,
+        "wallTemp": 14.4,
+        "outdoorTemp": null,
+        "outdoorRH": null
+      },
+      {
+        "datetime": "2026-12-05T20:00:00Z",
+        "indoorTemp": 20,
+        "indoorRH": 60,
+        "wallTemp": 14.5,
+        "outdoorTemp": null,
+        "outdoorRH": null
+      }
+    ],
+    "construction": "Invented poorly insulated wall: fRsi about 0.50, room 20°C / 60% RH. Physics and bundled outdoor weather are unchanged."
+  },
+  "steamy": {
+    "label": "Steamy room",
+    "notice": "Invented room and wall readings. Matched outdoor values are real Open-Meteo model data for SO22, 3–5 December 2026.",
+    "readings": [
+      {
+        "datetime": "2026-12-03T08:00:00Z",
+        "indoorTemp": 20,
+        "indoorRH": 81,
+        "wallTemp": 18,
+        "outdoorTemp": null,
+        "outdoorRH": null
+      },
+      {
+        "datetime": "2026-12-03T20:00:00Z",
+        "indoorTemp": 20,
+        "indoorRH": 85,
+        "wallTemp": 18.3,
+        "outdoorTemp": null,
+        "outdoorRH": null
+      },
+      {
+        "datetime": "2026-12-04T08:00:00Z",
+        "indoorTemp": 20,
+        "indoorRH": 80,
+        "wallTemp": 18.1,
+        "outdoorTemp": null,
+        "outdoorRH": null
+      },
+      {
+        "datetime": "2026-12-04T20:00:00Z",
+        "indoorTemp": 20,
+        "indoorRH": 84,
+        "wallTemp": 18.2,
+        "outdoorTemp": null,
+        "outdoorRH": null
+      },
+      {
+        "datetime": "2026-12-05T08:00:00Z",
+        "indoorTemp": 20,
+        "indoorRH": 82,
+        "wallTemp": 18.4,
+        "outdoorTemp": null,
+        "outdoorRH": null
+      },
+      {
+        "datetime": "2026-12-05T20:00:00Z",
+        "indoorTemp": 20,
+        "indoorRH": 86,
+        "wallTemp": 18.5,
+        "outdoorTemp": null,
+        "outdoorRH": null
+      }
+    ]
+  }
+}

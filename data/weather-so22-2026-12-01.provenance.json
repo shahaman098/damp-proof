@@ -1,0 +1,12 @@
+{
+  "downloaded_at": "2026-12-26T02:52:55.723186+00:00",
+  "query_url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.06691423962514&longitude=-1.3351634578313247&start_date=2026-12-01&end_date=2026-12-07&hourly=temperature_2m,relative_humidity_2m&timezone=UTC",
+  "outcode_query_url": "https://api.postcodes.io/outcodes/SO22",
+  "outcode": "SO22",
+  "requested_coordinates": {
+    "latitude": 51.06691423962514,
+    "longitude": -1.3351634578313247
+  },
+  "credit": "Weather data by Open-Meteo. CC BY 4.0. Historical model/reanalysis data, default model selection; not a local measurement.",
+  "licence_url": "https://open-meteo.com/en/terms"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "damp-proof",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A private, browser-only damp and mould screening aid for UK renters.",
+  "scripts": { "test": "node --test", "start": "python3 -m http.server 8000" },
+  "license": "MIT"
+}
